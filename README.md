@@ -15,7 +15,7 @@ Organizations evaluating regional markets, supply chains, or public-sector progr
 
 ## Data Modeling Diagram
 ```text
-[Amazon RDS MySQL]
+[Amazon RDS]
   |
   +-- world.country (Raw source: Code PK, Name, Continent, Region, Metrics)
         |
@@ -107,20 +107,20 @@ Separating raw `world.country` records from cleaned reporting views prevents sil
 1. **Enforce a two-tier read/write contract:** Keep operational updates isolated from reporting consumers by publishing views in a dedicated schema (`analytics_mart`) and restricting analysts to read-only credentials.
 2. **Preserve incomplete territories with explicit flags:** Do not delete rows like `ABW` or `AIA` when `IndepYear` or `GNPOld` is blank; tag them in a quality column so regional expansion and compliance teams understand coverage gaps.
 3. **Add targeted indexes only after query-plan checks:** Index `Region` and `Population` (or `Continent` and `GNP`) only when measured filter and sort workloads justify the extra `gp3` storage and write overhead.
-4. **Close sandbox gaps before production cutover:** Re-enable automated backups, point-in-time recovery, Performance Insights, and CloudWatch alarms on CPU, credit balance, and storage once the lab workflow moves to a client account.
+4. **Close sandbox gaps before production cutover:** Re-enable automated backups, point-in-time recovery, Performance Insights, and CloudWatch alarms on CPU, credit balance, and storage once the workflow moves to a client account.
 
 ## Repository Structure
 ```text
-|-- README.md
-|-- Dataset/
-|   |-- country.xlsx
-|   |-- data_dictionary.xlsx
-|-- Screenshots/
-|   |-- Images
-|-- 01_stage_country.sql
-|-- 02_clean_country.sql
-|-- 03_quality_checks.sql
-|-- 04_stakeholder_queries.sql
+| Dataset/
+|   |  country.xlsx
+|   |  data_dictionary.xlsx
+| Screenshots/
+|   | Images
+| 01_BASELINE_INVENTORY.sql
+| 02_EDA.sql
+| 03_DATA_CLEANSING.sql
+| 04_Analytics.sql
+| README.md
 ```
 
 ### Credit [@Learn Tech Global](https://www.linkedin.com/company/learntechglobal/) | [AWS re/Start Course](https://aws.amazon.com/)
